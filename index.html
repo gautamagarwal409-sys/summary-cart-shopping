@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>shopping cart using JSON</h1>
+
+    <div class="container">
+
+        <!--PRODUCTS-->
+        <div id="products"></div>
+
+        <!--CART-->
+        <div class ="cart">
+            <h2>Cart</h2>
+
+            <div id="cart-items"></div>
+
+            Total: ₹<span id="total">0</span>
+            </div>
+    </div>
+
+    <script>
+
+        // JSON Data
+
+        let products = [
+
+            {
+
+                id: 1,
+
+                name: "Headphone",
+
+                price: 1000,
+
+                image: "https://via.placeholder.com/200"
+
+            },
+
+            {
+
+                id: 2,
+
+                name: "Mouse",
+
+                price: 500,
+
+                image: "https://via.placeholder.com/200"
+
+            },
+
+            {
+
+                id: 3,
+
+                name: "Keyboard",
+
+                price: 1500,
+
+                image: "https://via.placeholder.com/200"
+
+            }
+
+        ];
+
+        let total = 0;
+
+        let productDiv = document.getElementById("products");
+
+        // Show Products from JSON
+
+        products.forEach((product) => {
+
+            productDiv.innerHTML += `
+    
+    
+    <div class="product">
+    
+    <img src="${product.image}">
+    
+    <h3>${product.name}</h3>
+    
+    <p>₹${product.price}</p>
+    
+    <button onclick="addToCart('${product.name}', ${product.price})">
+    
+    Add to Cart
+    
+    </button>
+    
+    </div>
+    
+    
+    `;
+
+        });
+
+        // Add To Cart Function
+
+        function addToCart(name, price) {
+
+            let cartItems = document.getElementById("cart-items");
+
+            let item = document.createElement("div");
+
+            item.classList.add("cart-item");
+
+            item.innerHTML = `
+    
+    <span>${name}</span>
+    
+    <span>₹${price}</span>
+    
+    `;
+
+            cartItems.appendChild(item);
+
+            total = total + price;
+
+            document.getElementById("total").innerText = total;
+
+        }
+
+    </script>
+
+        
+</body>
+</html>
